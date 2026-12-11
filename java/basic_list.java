@@ -178,9 +178,42 @@ public class basic_list
         }
         void swap()
         {
-            if(search()==1)
+            if(first==null)
             {
+                System.out.print("the list is empty");
+                return;
             }
+            System.out.print("enter first number to be swapped");
+            int a=ob.nextInt();
+            System.out.print("enter second number to be swapped");
+            int b=ob.nextInt();
+            if(a==b)
+            {
+                System.out.println("both numbers are same");
+                return;
+            }
+            node temp1=null,temp2=null;
+            node temp=first;
+            while(temp!=null)
+            {
+                if(temp.data==a)
+                {
+                    temp1=temp;
+                }
+                if(temp.data==b)
+                {
+                    temp2=temp;
+                }
+                temp=temp.next;
+            }
+            if(temp1==null || temp2==null)
+            {
+                System.out.println("element not found");
+                return;
+            }
+            int tempdata=temp1.data;
+            temp1.data=temp2.data;
+            temp2.data=tempdata;
         }
         void del_beg()
         {

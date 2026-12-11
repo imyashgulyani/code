@@ -1,208 +1,201 @@
 import java.util.*;
-    class node{
+
+public class basic_list_circular {
+
+    // Node is now a nested class, so it cannot clash with other files in the folder
+    static class Node {
         int data;
-        node next;
-        node(int data)
-        {
-            this.data=data;
-            this.next=null;
+        Node next;
+
+        Node(int data) {
+            this.data = data;
+            this.next = null;
         }
     }
-public class basic_list_circular {
-    Scanner ob=new Scanner(System.in);
-    node first=null,NEW,last;
-        void createlist()
-        {
-            System.out.print("enter number of elements in list");
-            int n=ob.nextInt();
-            System.out.print("enter "+n +" numbers");
-            System.out.println();
-            int i;
-            for(i=0;i<n;i++)
-            {
-                
-                System.out.print("enter number");
-                System.out.println();
-                NEW=new node(ob.nextInt());
-                if(first==null)
-                {
-                    first=NEW;
-                }
-                else
-                {
-                    last.next=NEW;
-                }
-                last=NEW;
+
+    Scanner ob = new Scanner(System.in);
+    Node first = null, last = null;
+
+    void createlist() {
+        System.out.print("enter number of elements in list: ");
+        int n = ob.nextInt();
+        System.out.println("enter " + n + " numbers");
+        for (int i = 0; i < n; i++) {
+            System.out.print("enter number: ");
+            Node NEW = new Node(ob.nextInt());
+            if (first == null) {
+                first = NEW;
+            } else {
+                last.next = NEW;
             }
-            last.next=first;
+            last = NEW;
         }
-        node getlastnode()
-        {
-            node temp=first;
-            while(temp.next!=first)
-            {
-                temp=temp.next;
-            }
-            return temp;
+        if (last != null) {
+            last.next = first; // make the list circular
         }
-        void display()
-        {
-            node temp=first;
-            if(first==null)
-            {
-                System.out.print("the list is empty");
-                return;
-            }
-            else
-            {
-                while(temp.next!=first)
-                {
-                    System.out.print(temp.data+" ");
-                    temp=temp.next;
-                }
-                System.out.print(temp.data+" ");
-            }
+    }
+
+    Node getlastnode() {
+        if (first == null) {
+            return null;
         }
-        void ins_beg()
-        {
-            System.out.print("enter number to be inserted at begening");
-            int a=ob.nextInt();
-            node NEW=new node(a);
-            if(first==null)
-            {
-                first=NEW;
-                last=NEW;
-                last.next=first;
-            }
-            else
-            {
-                NEW.next=first;
-                first=NEW;
-                last.next=first;
-            }
-            last=getlastnode();
+        Node temp = first;
+        while (temp.next != first) {
+            temp = temp.next;
         }
-        void ins_end()
-        {
-            System.out.print("enter number to be inserted at end");
-            int a=ob.nextInt();
-            node NEW=new node(a);
-            if(first==null)
-            {
-                first=NEW;
-                last=NEW;
-                first.next=last;
-            }
-            else
-            {
-                last.next=NEW;
-                last=NEW;
-                last.next=first;
-            }
-            last=getlastnode();
+        return temp;
+    }
+
+    void display() {
+        if (first == null) {
+            System.out.print("the list is empty");
+            return;
         }
-        void ins_des()
-        {
-            System.out.print("enter number to be inserted at desired position");
-            int a=ob.nextInt();
-            System.out.print("enter position");
-            int b=ob.nextInt();
-            node NEW=new node(a);
-            node temp;
-            node prev=null;
-            temp=first;
-            if(first==null)
-            {
-                first=NEW;
-                last=NEW;
-                last.next=first;
-            }
-            else
-            {
-                int i;
-                for(i=0;i<b-1 && temp.next!=first;i++)
-                {
-                    prev=temp;
-                    temp=temp.next;
-                }
-                prev.next=NEW;
-                NEW.next=temp;
-            }
+        Node temp = first;
+        while (temp.next != first) {
+            System.out.print(temp.data + " ");
+            temp = temp.next;
         }
-        void del_beg()
-        {
-            last=getlastnode();
-            if(first==null)
-            {
-                System.out.print("list is empty");
-                return;
-            }
-            else
-            {
-                first=first.next;
-                last.next=first;
-            }
+        System.out.print(temp.data + " ");
+    }
+
+    void ins_beg() {
+        System.out.print("enter number to be inserted at beginning: ");
+        int a = ob.nextInt();
+        Node NEW = new Node(a);
+        if (first == null) {
+            first = NEW;
+            last = NEW;
+            NEW.next = NEW;
+        } else {
+            NEW.next = first;
+            first = NEW;
+            last.next = first;
         }
-        void del_end()
-        {
-            if(first==null)
-            {
-                System.out.print("the list is empty");
-                return;
-            }
-            else
-            {
-                node temp=first;
-                node prev=null;
-                while(temp.next!=first)
-                {
-                    prev=temp;
-                    temp=temp.next;
-                }
-                prev.next=first;
-            }
+    }
+
+    void ins_end() {
+        System.out.print("enter number to be inserted at end: ");
+        int a = ob.nextInt();
+        Node NEW = new Node(a);
+        if (first == null) {
+            first = NEW;
+            last = NEW;
+            NEW.next = NEW;
+        } else {
+            last.next = NEW;
+            last = NEW;
+            last.next = first;
         }
-        void del_des()
-        {
-            System.out.print("enter position to be deleted");
-            int a=ob.nextInt();
-            if(first==null)
-            {
-                System.out.print("the list is empty");
-                return;
+    }
+
+    void ins_des() {
+        System.out.print("enter number to be inserted at desired position: ");
+        int a = ob.nextInt();
+        System.out.print("enter position: ");
+        int b = ob.nextInt();
+        Node NEW = new Node(a);
+        if (first == null || b <= 1) {
+            // empty list or position 1 -> insert at beginning
+            if (first == null) {
+                first = NEW;
+                last = NEW;
+                NEW.next = NEW;
+            } else {
+                NEW.next = first;
+                first = NEW;
+                last.next = first;
             }
-            else
-            {
-                node temp=first;
-                node prev=null;
-                int i;
-                for(i=0;i<a-1 && temp.next!=null;i++)
-                {
-                    prev=temp;
-                    temp=temp.next;
-                }
-                prev.next=temp.next;
+            return;
+        }
+        Node prev = first;
+        for (int i = 1; i < b - 1 && prev != last; i++) {
+            prev = prev.next;
+        }
+        NEW.next = prev.next;
+        prev.next = NEW;
+        if (prev == last) {
+            last = NEW; // position was past the end
+        }
+    }
+
+    void del_beg() {
+        if (first == null) {
+            System.out.print("list is empty");
+            return;
+        }
+        if (first == last) {
+            first = null;
+            last = null;
+        } else {
+            first = first.next;
+            last.next = first;
+        }
+    }
+
+    void del_end() {
+        if (first == null) {
+            System.out.print("the list is empty");
+            return;
+        }
+        if (first == last) {
+            first = null;
+            last = null;
+        } else {
+            Node prev = first;
+            while (prev.next != last) {
+                prev = prev.next;
             }
+            prev.next = first;
+            last = prev;
         }
-        public static void main(String[] args)
-        {
-            basic_list_circular a=new basic_list_circular();
-            a.createlist();
-            a.display();
-//            a.ins_beg();
-//            a.display();
-//            a.ins_end();
-//            a.display();
-//            a.ins_des();
-//            a.display();
-            System.out.println();
-            a.del_beg();
-            a.display();
-            System.out.println();
-            a.del_end();
-            a.display();
-            System.out.println();
-            a.del_des();
-            a.display();
+    }
+
+    void del_des() {
+        if (first == null) {
+            System.out.print("the list is empty");
+            return;
         }
+        System.out.print("enter position to be deleted: ");
+        int a = ob.nextInt();
+        if (a <= 1) {
+            del_beg();
+            return;
+        }
+        Node prev = first;
+        for (int i = 1; i < a - 1 && prev.next != first; i++) {
+            prev = prev.next;
+        }
+        Node target = prev.next;
+        if (target == first) {
+            System.out.print("position out of range");
+            return;
+        }
+        prev.next = target.next;
+        if (target == last) {
+            last = prev;
+        }
+    }
+
+    public static void main(String[] args) {
+        basic_list_circular a = new basic_list_circular();
+        a.createlist();
+        a.display();
+        // a.ins_beg();
+        // a.display();
+        // a.ins_end();
+        // a.display();
+        // a.ins_des();
+        // a.display();
+        System.out.println();
+        a.del_beg();
+        a.display();
+        System.out.println();
+        a.del_end();
+        a.display();
+        System.out.println();
+        a.del_des();
+        a.display();
+        System.out.println();
+    }
 }

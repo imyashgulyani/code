@@ -1,0 +1,92 @@
+<html>
+    <head>
+        <title>Email ID</title>
+        <style>
+            body {
+                margin: 0;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+            }
+
+            h1 {
+                font-size: 2em;
+                margin-bottom: 40px;
+            }
+
+            form {
+                width: 680px;
+                max-width: 90vw;
+            }
+
+            .fields {
+                border: 1px solid #ccc;
+                padding: 30px;
+                border-radius: 16px;
+            }
+
+            .fields > div {
+                margin-bottom: 24px;
+            }
+
+            .fields > div:last-child {
+                margin-bottom: 0;
+            }
+
+            .field-input {
+                width: 100%;
+                padding: 20px;
+                font-size: 18px;
+                border: 1px solid #ccc;
+                border-radius: 30px;
+                box-sizing: border-box;
+            }
+
+            input[type="submit"] {
+                border-radius: 30px;
+                padding: 20px 40px;
+                margin: 0 10px;
+                font-size: 18px;
+                cursor: pointer;
+            }
+
+            .cancel-btn {
+                background-color: #ffffff;
+                color: #0d47a1;
+                border: 1px solid #90caf9;
+            }
+
+            .create-btn {
+                background-color: #90caf9;
+                color: #0d47a1;
+                border: none;
+            }
+
+            .create-btn:hover {
+                background-color: #bbdefb;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Create your EMAIL account</h1>
+        <form>
+            <div class="fields">
+                <div>
+                    <input type="text" id="name" name="name" class="field-input" placeholder="Enter email">
+                </div>
+
+                <div>
+                    <input type="password" id="password" name="password" class="field-input" placeholder="Enter password">
+                </div>
+
+                <div>
+                    <input type="password" id="repeat" name="repeat" class="field-input" placeholder="Repeat password">
+                </div>
+            </div><br>
+            <input type="submit" value="cancel" class="cancel-btn">
+            <input type="submit" value="Create Account" class="create-btn">
+        </form>
+    </body>
+</html>
